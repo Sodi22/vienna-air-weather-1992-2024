@@ -1,0 +1,20 @@
+Processed data and results
+Copyright (c) 2026 Péter Sorosánszki
+
+The files in data/processed/ and results/ are licensed under the
+Creative Commons Attribution 4.0 International License (CC BY 4.0).
+
+You are free to share and adapt the material for any purpose, even
+commercially, under the following terms: you must give appropriate credit,
+provide a link to the licence, and indicate if changes were made.
+
+Licence summary: https://creativecommons.org/licenses/by/4.0/
+Full legal code: https://creativecommons.org/licenses/by/4.0/legalcode
+
+The processed data are derived from:
+- European Environment Agency (EEA), Air Quality Download Service,
+  https://www.eea.europa.eu/en/datahub/datahubitem-view/778ef9f5-6293-4846-badd-56a29c70880d
+- GeoSphere Austria, Station Data-v2 (1 d), https://doi.org/10.60669/gs6w-jd70
+  (CC BY 4.0). Data source: GeoSphere Austria - https://data.hub.geosphere.at
+
+When reusing the processed data, please also credit these sources.
