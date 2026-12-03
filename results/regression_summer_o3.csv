@@ -1,0 +1,16 @@
+station_id,predictor,coefficient,p_value,r_squared,n_days
+STEF,temp_max_c,1.6221,0.0,0.4266,2885
+STEF,wind_speed_ms,2.4439,0.0,0.4266,2885
+STEF,rel_humidity_pct,-0.385,0.0,0.4266,2885
+STEF,precip_mm,0.1243,0.0009,0.4266,2885
+STEF,global_radiation_jcm2,0.0016,0.0312,0.4266,2885
+ZA,temp_max_c,1.5102,0.0,0.4421,2932
+ZA,wind_speed_ms,2.2237,0.0,0.4421,2932
+ZA,rel_humidity_pct,-0.4012,0.0,0.4421,2932
+ZA,precip_mm,0.0936,0.0262,0.4421,2932
+ZA,global_radiation_jcm2,0.0027,0.0004,0.4421,2932
+LOB,temp_max_c,1.672,0.0,0.4922,2962
+LOB,wind_speed_ms,3.3429,0.0,0.4922,2962
+LOB,rel_humidity_pct,-0.3188,0.0,0.4922,2962
+LOB,precip_mm,0.1042,0.015,0.4922,2962
+LOB,global_radiation_jcm2,0.0045,0.0,0.4922,2962
