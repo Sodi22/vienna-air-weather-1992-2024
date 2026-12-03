@@ -1,0 +1,4 @@
+data/raw_data/eea/
+data/raw_data/geosphere/
+.ipynb_checkpoints/
+__pycache__/
