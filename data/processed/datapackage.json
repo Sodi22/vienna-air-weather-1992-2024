@@ -1,0 +1,415 @@
+{
+  "profile": "tabular-data-package",
+  "name": "vienna-air-weather-1992-2024",
+  "title": "Three Decades of Air Pollution and Temperature in Vienna (1992–2024): processed NO2, O3 and weather data",
+  "description": "Cleaned and merged daily, monthly and annual time series of NO2 and O3 (European Environment Agency) and weather (GeoSphere Austria) for three paired stations in Vienna, 1992-01-01 to 2024-12-30. Processing rules and sources: see README.md.",
+  "version": "1.0.0",
+  "created": "2026-12-03T00:00:00Z",
+  "contributors": [
+    {
+      "title": "Péter Sorosánszki",
+      "path": "https://orcid.org/0009-0009-5046-347X",
+      "role": "author",
+      "organization": "TU Wien"
+    }
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Creative Commons Attribution 4.0 International",
+      "path": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "European Environment Agency (EEA), Air Quality Download Service (Historical AirBase and Verified E1a data)",
+      "path": "https://www.eea.europa.eu/en/datahub/datahubitem-view/778ef9f5-6293-4846-badd-56a29c70880d"
+    },
+    {
+      "title": "GeoSphere Austria, Station Data-v2 (1 d)",
+      "path": "https://doi.org/10.60669/gs6w-jd70"
+    }
+  ],
+  "keywords": [
+    "air quality",
+    "nitrogen dioxide",
+    "ozone",
+    "air temperature",
+    "meteorology",
+    "Vienna",
+    "time series"
+  ],
+  "resources": [
+    {
+      "name": "vienna-air-weather-daily",
+      "path": "vienna_air_weather_daily_1992-2024.csv",
+      "title": "Daily values, one row per station and day",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "dialect": {
+        "delimiter": ",",
+        "header": true
+      },
+      "schema": {
+        "fields": [
+          {
+            "name": "station_id",
+            "type": "string",
+            "description": "Air quality station: STEF (Wien Stephansplatz, EEA AT9STEF), ZA (Wien Hohe Warte, EEA AT900ZA) or LOB (Wien Lobau, EEA AT90LOB)"
+          },
+          {
+            "name": "date",
+            "type": "date",
+            "description": "Calendar day",
+            "format": "%Y-%m-%d"
+          },
+          {
+            "name": "no2_mean_ugm3",
+            "type": "number",
+            "description": "Mean NO2 concentration; daily value empty if fewer than 18 valid hourly values",
+            "unit": "µg/m³"
+          },
+          {
+            "name": "o3_mean_ugm3",
+            "type": "number",
+            "description": "Mean O3 concentration; daily value empty if fewer than 18 valid hourly values",
+            "unit": "µg/m³"
+          },
+          {
+            "name": "no2_n_hours",
+            "type": "integer",
+            "description": "Number of valid hourly NO2 values used for the daily mean",
+            "unit": "h"
+          },
+          {
+            "name": "o3_n_hours",
+            "type": "integer",
+            "description": "Number of valid hourly O3 values used for the daily mean",
+            "unit": "h"
+          },
+          {
+            "name": "weather_station_id",
+            "type": "integer",
+            "description": "Paired GeoSphere Austria weather station: 5925 (Wien Innere Stadt), 105 (Wien Hohe Warte) or 31 (Groß-Enzersdorf)"
+          },
+          {
+            "name": "temp_mean_c",
+            "type": "number",
+            "description": "Air temperature at 2 m, daily mean = (max + min) / 2 (GeoSphere tl_mittel)",
+            "unit": "°C"
+          },
+          {
+            "name": "temp_max_c",
+            "type": "number",
+            "description": "Maximum air temperature at 2 m, 18:10 UTC previous day to 18:00 UTC (GeoSphere tlmax)",
+            "unit": "°C"
+          },
+          {
+            "name": "temp_min_c",
+            "type": "number",
+            "description": "Minimum air temperature at 2 m, 18:10 UTC previous day to 18:00 UTC (GeoSphere tlmin)",
+            "unit": "°C"
+          },
+          {
+            "name": "precip_mm",
+            "type": "number",
+            "description": "Precipitation sum 06:01 UTC to 06:00 UTC next day; -1 (no precipitation) in the source set to 0 (GeoSphere rr)",
+            "unit": "mm"
+          },
+          {
+            "name": "rel_humidity_pct",
+            "type": "number",
+            "description": "Relative humidity, mean of the 06, 13 and 18 UTC observations (GeoSphere rf_mittel)",
+            "unit": "%"
+          },
+          {
+            "name": "wind_speed_ms",
+            "type": "number",
+            "description": "Wind speed, mean of the 06, 13 and 18 UTC observations (GeoSphere vv_mittel)",
+            "unit": "m/s"
+          },
+          {
+            "name": "substation",
+            "type": "integer",
+            "description": "GeoSphere measuring point of a combined station (105: 5901 until 1992, 5904 from 1993; 31: 5972); empty for 5925"
+          },
+          {
+            "name": "global_radiation_jcm2",
+            "type": "number",
+            "description": "Daily sum of global radiation, taken from Wien Hohe Warte (105) for all rows (GeoSphere cglo_j); monthly/annual files: mean of the daily sums",
+            "unit": "J/cm²"
+          },
+          {
+            "name": "year",
+            "type": "integer",
+            "description": "Calendar year"
+          },
+          {
+            "name": "month",
+            "type": "integer",
+            "description": "Calendar month (1–12)"
+          }
+        ],
+        "missingValues": [
+          ""
+        ],
+        "primaryKey": [
+          "station_id",
+          "date"
+        ]
+      },
+      "profile": "tabular-data-resource"
+    },
+    {
+      "name": "vienna-air-weather-monthly",
+      "path": "vienna_air_weather_monthly_1992-2024.csv",
+      "title": "Monthly values, one row per station and month",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "dialect": {
+        "delimiter": ",",
+        "header": true
+      },
+      "schema": {
+        "fields": [
+          {
+            "name": "station_id",
+            "type": "string",
+            "description": "Air quality station: STEF (Wien Stephansplatz, EEA AT9STEF), ZA (Wien Hohe Warte, EEA AT900ZA) or LOB (Wien Lobau, EEA AT90LOB)"
+          },
+          {
+            "name": "weather_station_id",
+            "type": "integer",
+            "description": "Paired GeoSphere Austria weather station: 5925 (Wien Innere Stadt), 105 (Wien Hohe Warte) or 31 (Groß-Enzersdorf)"
+          },
+          {
+            "name": "year",
+            "type": "integer",
+            "description": "Calendar year"
+          },
+          {
+            "name": "month",
+            "type": "integer",
+            "description": "Calendar month (1–12)"
+          },
+          {
+            "name": "no2_mean_ugm3",
+            "type": "number",
+            "description": "Mean NO2 concentration; daily value empty if fewer than 18 valid hourly values",
+            "unit": "µg/m³"
+          },
+          {
+            "name": "o3_mean_ugm3",
+            "type": "number",
+            "description": "Mean O3 concentration; daily value empty if fewer than 18 valid hourly values",
+            "unit": "µg/m³"
+          },
+          {
+            "name": "temp_mean_c",
+            "type": "number",
+            "description": "Air temperature at 2 m, daily mean = (max + min) / 2 (GeoSphere tl_mittel)",
+            "unit": "°C"
+          },
+          {
+            "name": "temp_max_c",
+            "type": "number",
+            "description": "Maximum air temperature at 2 m, 18:10 UTC previous day to 18:00 UTC (GeoSphere tlmax)",
+            "unit": "°C"
+          },
+          {
+            "name": "temp_min_c",
+            "type": "number",
+            "description": "Minimum air temperature at 2 m, 18:10 UTC previous day to 18:00 UTC (GeoSphere tlmin)",
+            "unit": "°C"
+          },
+          {
+            "name": "rel_humidity_pct",
+            "type": "number",
+            "description": "Relative humidity, mean of the 06, 13 and 18 UTC observations (GeoSphere rf_mittel)",
+            "unit": "%"
+          },
+          {
+            "name": "wind_speed_ms",
+            "type": "number",
+            "description": "Wind speed, mean of the 06, 13 and 18 UTC observations (GeoSphere vv_mittel)",
+            "unit": "m/s"
+          },
+          {
+            "name": "global_radiation_jcm2",
+            "type": "number",
+            "description": "Daily sum of global radiation, taken from Wien Hohe Warte (105) for all rows (GeoSphere cglo_j); monthly/annual files: mean of the daily sums",
+            "unit": "J/cm²"
+          },
+          {
+            "name": "n_days",
+            "type": "integer",
+            "description": "Number of days in the period with data",
+            "unit": "d"
+          },
+          {
+            "name": "no2_n_valid_days",
+            "type": "integer",
+            "description": "Number of days with a valid daily NO2 mean",
+            "unit": "d"
+          },
+          {
+            "name": "o3_n_valid_days",
+            "type": "integer",
+            "description": "Number of days with a valid daily O3 mean",
+            "unit": "d"
+          },
+          {
+            "name": "precip_sum_mm",
+            "type": "number",
+            "description": "Precipitation sum of the period; empty if any day is missing",
+            "unit": "mm"
+          }
+        ],
+        "missingValues": [
+          ""
+        ],
+        "primaryKey": [
+          "station_id",
+          "year",
+          "month"
+        ]
+      },
+      "profile": "tabular-data-resource"
+    },
+    {
+      "name": "vienna-air-weather-annual",
+      "path": "vienna_air_weather_annual_1992-2024.csv",
+      "title": "Annual values, one row per station and year",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "dialect": {
+        "delimiter": ",",
+        "header": true
+      },
+      "schema": {
+        "fields": [
+          {
+            "name": "station_id",
+            "type": "string",
+            "description": "Air quality station: STEF (Wien Stephansplatz, EEA AT9STEF), ZA (Wien Hohe Warte, EEA AT900ZA) or LOB (Wien Lobau, EEA AT90LOB)"
+          },
+          {
+            "name": "weather_station_id",
+            "type": "integer",
+            "description": "Paired GeoSphere Austria weather station: 5925 (Wien Innere Stadt), 105 (Wien Hohe Warte) or 31 (Groß-Enzersdorf)"
+          },
+          {
+            "name": "year",
+            "type": "integer",
+            "description": "Calendar year"
+          },
+          {
+            "name": "no2_mean_ugm3",
+            "type": "number",
+            "description": "Mean NO2 concentration; daily value empty if fewer than 18 valid hourly values",
+            "unit": "µg/m³"
+          },
+          {
+            "name": "o3_mean_ugm3",
+            "type": "number",
+            "description": "Mean O3 concentration; daily value empty if fewer than 18 valid hourly values",
+            "unit": "µg/m³"
+          },
+          {
+            "name": "temp_mean_c",
+            "type": "number",
+            "description": "Air temperature at 2 m, daily mean = (max + min) / 2 (GeoSphere tl_mittel)",
+            "unit": "°C"
+          },
+          {
+            "name": "temp_max_c",
+            "type": "number",
+            "description": "Maximum air temperature at 2 m, 18:10 UTC previous day to 18:00 UTC (GeoSphere tlmax)",
+            "unit": "°C"
+          },
+          {
+            "name": "temp_min_c",
+            "type": "number",
+            "description": "Minimum air temperature at 2 m, 18:10 UTC previous day to 18:00 UTC (GeoSphere tlmin)",
+            "unit": "°C"
+          },
+          {
+            "name": "rel_humidity_pct",
+            "type": "number",
+            "description": "Relative humidity, mean of the 06, 13 and 18 UTC observations (GeoSphere rf_mittel)",
+            "unit": "%"
+          },
+          {
+            "name": "wind_speed_ms",
+            "type": "number",
+            "description": "Wind speed, mean of the 06, 13 and 18 UTC observations (GeoSphere vv_mittel)",
+            "unit": "m/s"
+          },
+          {
+            "name": "global_radiation_jcm2",
+            "type": "number",
+            "description": "Daily sum of global radiation, taken from Wien Hohe Warte (105) for all rows (GeoSphere cglo_j); monthly/annual files: mean of the daily sums",
+            "unit": "J/cm²"
+          },
+          {
+            "name": "n_days",
+            "type": "integer",
+            "description": "Number of days in the period with data",
+            "unit": "d"
+          },
+          {
+            "name": "no2_n_valid_days",
+            "type": "integer",
+            "description": "Number of days with a valid daily NO2 mean",
+            "unit": "d"
+          },
+          {
+            "name": "o3_n_valid_days",
+            "type": "integer",
+            "description": "Number of days with a valid daily O3 mean",
+            "unit": "d"
+          },
+          {
+            "name": "precip_sum_mm",
+            "type": "number",
+            "description": "Precipitation sum of the period; empty if any day is missing",
+            "unit": "mm"
+          },
+          {
+            "name": "no2_valid_year",
+            "type": "boolean",
+            "description": "True if at least 90 % of the days of the year have a valid daily NO2 mean",
+            "trueValues": [
+              "True"
+            ],
+            "falseValues": [
+              "False"
+            ]
+          },
+          {
+            "name": "o3_valid_year",
+            "type": "boolean",
+            "description": "True if at least 90 % of the days of the year have a valid daily O3 mean",
+            "trueValues": [
+              "True"
+            ],
+            "falseValues": [
+              "False"
+            ]
+          }
+        ],
+        "missingValues": [
+          ""
+        ],
+        "primaryKey": [
+          "station_id",
+          "year"
+        ]
+      },
+      "profile": "tabular-data-resource"
+    }
+  ]
+}

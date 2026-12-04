@@ -1,0 +1,56 @@
+{
+  "created_utc": "2026-12-04T10:00:45+00:00",
+  "notebook": "preprocess.ipynb",
+  "study_period": [
+    1992,
+    2024
+  ],
+  "rules": {
+    "eea_valid_if": "Validity > 0",
+    "min_valid_hours_per_day": 18,
+    "min_share_valid_days_per_year": 0.9,
+    "precipitation_minus_one_set_to_zero": true,
+    "radiation_station": 105,
+    "station_pairs": {
+      "STEF": 5925,
+      "ZA": 105,
+      "LOB": 31
+    }
+  },
+  "counts": {
+    "eea_hourly_values_read": 1806914,
+    "eea_hourly_values_invalid": 87595,
+    "eea_hourly_values_negative": 18,
+    "eea_hourly_values_kept": 1719302,
+    "daily_means_below_min_hours": 445,
+    "rows_daily": 36156,
+    "rows_monthly": 1188,
+    "rows_annual": 99
+  },
+  "input_files_sha256": {
+    "eea/Airbase/SPO.09.STEF.815.8.1.parquet": "1c19b5f28889e27387ebb48fc5bbf32db2ef8994ac1efc26a6a0e6f4a01ad4fc",
+    "eea/Airbase/SPO.09.STEF.816.7.1.parquet": "0017ca45650a85424e306d554474a77c843e6ce2f41b148d9e624d60dc76e35c",
+    "eea/Airbase/SPO.09.ZA.1552.8.1.parquet": "ce13c11815a7c910d34c36d6a2f8d57455df66c75bb4bee6f51c42a1eeb97d8f",
+    "eea/Airbase/SPO.09.ZA.811.7.1.parquet": "ab85d3f85ea0393ae52339ea46578a5412c8d140380795a98441d0be62a6a629",
+    "eea/Airbase/SPO.09.LOB.826.8.1.parquet": "4c7119b4a9fba886e7e34abce60998a6d338502a0b57958fef47677d373a09c7",
+    "eea/Airbase/SPO.09.LOB.823.7.1.parquet": "40a373b0704d5de2aeaa8e96bc7db0b2f79e9837dfbcad71beaa84fc12eb2eba",
+    "eea/E1a/SPO.09.STEF.815.8.1.parquet": "81415987c4b1883656a0ae89e3846535cdd5c987ade22faa562f50de53d87922",
+    "eea/E1a/SPO.09.STEF.816.7.1.parquet": "344a7be29f4c6984782249234094866f0abdd7aa109bf70708e48b65b161f980",
+    "eea/E1a/SPO.09.ZA.1552.8.1.parquet": "47dd19d2a30ad5a14d4571d39012bcdbda01bf03247f369f2d8153cb10042523",
+    "eea/E1a/SPO.09.ZA.811.7.1.parquet": "73c84f00c86ead594f48a05b9fe1156432ef9e27b028ff5f65e285d755713c10",
+    "eea/E1a/SPO.09.LOB.826.8.1.parquet": "c165c489b1d4d3c75dedb3683115ef2b62be01d9517925eb3f3392bd174e56df",
+    "eea/E1a/SPO.09.LOB.823.7.1.parquet": "e3064d7fbbf480a38478dbeb086603fd08c3208feaa396c287225b3de8898089",
+    "geosphere/geosphere_klima-v2-1d_1990-2024.csv": "a01f3307e699aa153929beac4adae84db43fa772a275ed9cefec87944af370f8"
+  },
+  "output_files_sha256": {
+    "vienna_air_weather_annual_1992-2024.csv": "6b9b72754751019c21f6d8fbdee5e63da8dc0e8335d7798149cc326085d3b4e2",
+    "vienna_air_weather_daily_1992-2024.csv": "1faf392bb9aa88ce6c89fab0efd36bb83be30da524f8c6e5efdea298080a4515",
+    "vienna_air_weather_monthly_1992-2024.csv": "edbae7f8aee4a5402a9df58a11cd34cd0d1b17b113139af4fe1fa78e01912753"
+  },
+  "software": {
+    "python": "3.15.0",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "pandas": "3.0.6",
+    "pyarrow": "26.0.0"
+  }
+}
